@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All You Knead Bakery - Contact</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fef7f7 0%, #f0f8ff 100%);
+            color: #5a5a5a;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links li:hover {
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links li.active {
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            color: white;
+        }
+
+        /* Main Content */
+        .content {
+            margin-top: 100px;
+            padding: 2rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(135, 206, 235, 0.3));
+            border-radius: 30px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 182, 193, 0.2), transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(135, 206, 235, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #d8627d, #6fa8dc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Compartment Design */
+        .compartment {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compartment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .compartment:hover::before {
+            left: 100%;
+        }
+
+        .compartment:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .compartment h2 {
+            color: #d8627d;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .compartment h3 {
+            color: #6fa8dc;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .compartment p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Contact Info Grid */
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(135, 206, 235, 0.1));
+            border-radius: 20px;
+            flex: 1;
+            min-width: 250px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border: 2px solid rgba(216, 98, 125, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-item h3 {
+            color: #d8627d;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .contact-item p {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #d8627d;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid rgba(216, 98, 125, 0.2);
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #d8627d;
+            box-shadow: 0 0 10px rgba(216, 98, 125, 0.2);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .compartment {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+
+            .compartment h2 {
+                font-size: 1.7rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .contact-item {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .compartment {
+                padding: 1.5rem;
+            }
+
+            .contact-item {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <img src="logo.png" alt="Company Logo" width="50"height="50"class="circle"></li>
+            <div class="logo">All You Knead</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Contacts.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Let's Sweeten the Conversation</h1>
+                    <p>Have a question, order, or special request? Get in touch with ALL YOU KNEAD through email, phone, or social media—we’re here to make your dessert experience sweeter and smoother.</p>
+                </div>
+            </div>
+
+            <!-- Contact Information Compartment -->
+            <div class="compartment">
+                <h2>📞 Contact Information</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h3>📞 Phone Numbers</h3>
+                        <p><strong>Main Line:</strong></p>
+                        <p>+63 917 384 6025</p>
+                        <p><strong>Custom Orders:</strong></p>
+                        <p>+63 967 133 4503</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p><strong>General Info:</strong></p>
+                        <p>Email us at Kneadluv@gmail.com<br>
+                 Our Instagram: @allyouknead<br>
+                 Our Facebook:<br>
+                 All You Knead
+                 </p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <h3>📍 Visit Our Bakery</h3>
+                        <p><strong>Address:</strong></p>
+                        <p>Blk 7, Lot 18, Sumulong heights</p>
+                        <p><strong>Landmark:</strong></p>
+                        <p>The Honeyfall Tower</p>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <h3>🕒 Operating Hours</h3>
+                        <p><strong>Monday - Friday:</strong></p>
+                        <p>6:00 AM - 8:30 PM</p>
+                        <p><strong>Saturday - Sunday:</strong></p>
+                        <p>7:00 AM - 8:00 PM</p>
+                        <p><strong>Holidays:</strong></p>
+                        <p>Special Hours Posted</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form Compartment -->
+            <div class="compartment">
+                <h2>💌 Send Us a Message</h2>
+                <p>Have a question, want to place a custom order, or just want to say hello? Fill out the form below and we'll get back to you within 24 hours. We love hearing from our customers!</p>
+                
+                <form id="contactForm" style="margin-top: 2rem;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="Your first name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Your last name">
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="inquiryType">Type of Inquiry *</label>
+                        <select id="inquiryType" name="inquiryType" required>
+                            <option value="">Please select...</option>
+                            <option value="general">General Question</option>
+                            <option value="custom-cake">Custom Cake Order</option>
+                            <option value="catering">Catering Inquiry</option>
+                            <option value="wedding">Wedding Consultation</option>
+                            <option value="classes">Baking Classes</option>
+                            <option value="feedback">Feedback or Review</option>
+                            <option value="partnership">Business Partnership</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="eventDate">Event Date (if applicable)</label>
+                        <input type="date" id="eventDate" name="eventDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required placeholder="Brief description of your inquiry">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Please provide details about your inquiry, including any specific requirements, dietary restrictions, or questions you may have..."></textarea>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn">Send Message</button>
+                    </div>
+                </form>
+            </div>
+    <script>
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const firstName = formData.get('firstName');
+            const lastName = formData.get('lastName');
+            const inquiryType = formData.get('inquiryType');
+            
+            // Show success message
+            alert(`Thank you ${firstName} ${lastName}! We've received your ${inquiryType} inquiry and will get back to you within 24 hours. We're excited to help make your sweet dreams come true!`);
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Add smooth animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const compartments = document.querySelectorAll('.compartment');
+            const contactItems = document.querySelectorAll('.contact-item');
+            
+            // Add staggered animation delays
+            compartments.forEach((compartment, index) => {
+                compartment.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            contactItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+        });
+
+        // Add navigation functionality
+        document.querySelectorAll('.nav-links li').forEach(navItem => {
+            navItem.addEventListener('click', function() {
+                // Remove active from all nav items
+                document.querySelectorAll('.nav-links li').forEach(item => {
+                    item.classList.remove('active');
+                });
+                // Add active to clicked item
+                this.classList.add('active');
+            });
+        });
+
+        // Form enhancements
+        document.getElementById('inquiryType').addEventListener('change', function() {
+            const eventDateGroup = document.getElementById('eventDate').closest('.form-group');
+            if (this.value === 'custom-cake' || this.value === 'catering' || this.value === 'wedding') {
+                eventDateGroup.style.display = 'block';
+                document.getElementById('eventDate').setAttribute('required', 'required');
+            } else {
+                eventDateGroup.style.display = 'none';
+                document.getElementById('eventDate').removeAttribute('required');
+            }
+        });
+    </script>
+</body>
+</html>
+```

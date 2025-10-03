@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All You Knead Bakery - About Us</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fef7f7 0%, #f0f8ff 100%);
+            color: #5a5a5a;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links li:hover {
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links li.active {
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            color: white;
+        }
+
+        /* Main Content */
+        .content {
+            margin-top: 100px;
+            padding: 2rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(135, 206, 235, 0.3));
+            border-radius: 30px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 182, 193, 0.2), transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(135, 206, 235, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #d8627d, #6fa8dc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Compartment Design */
+        .compartment {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compartment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .compartment:hover::before {
+            left: 100%;
+        }
+
+        .compartment:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .compartment h2 {
+            color: #d8627d;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .compartment h3 {
+            color: #6fa8dc;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .compartment p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .compartment {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+
+            .compartment h2 {
+                font-size: 1.7rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .compartment {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <img src="logo.png" alt="Company Logo" width="50"height="50"class="circle"></li>
+            <div class="logo">All You Knead</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Contacts.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Sweet beggining starts here!</h1>
+                    <p>Your neighborhood bakery where every dessert is kneaded with love and baked to perfection. Discover the sweetest treats in town that bring families together and make every moment special!</p>
+                </div>
+            </div>
+
+            <!-- Shop Description Compartment -->
+            <div class="compartment">
+                <h2>🏪 Shop Description</h2>
+                <p>At ALL YOU KNEAD, we specialize in creating desserts that blend quality, flavor, and care. Our menu features cakes, crepe cakes, mochi, and pastries, each made with fresh 
+
+ to ensure the best taste and texture. We aim to offer treats that not only satisfy your sweet tooth but also bring comfort and joy to every occasion. With every product, we strive to be the place where sweetness and craftsmanship come together.</p>
+            </div>
+
+            <!-- Our Story Compartment -->
+            <div class="compartment">
+                <h2>📖 Our Story</h2>
+                <p>Founded in 1989 by 2 siblings Anthony and Althea, ALL YOU KNEAD began as a small family bakeshop with a passion for crafting homemade desserts. What started with simple cakes and pastries quickly grew as customers fell in love with our signature flavors and dedication to quality. Over the years, we introduced new favorites like crepe cakes and mochi, blending tradition with innovation. Today, we continue to honor our roots while bringing fresh, delightful creations to every table.</p>
+            </div>
+
+            <!-- Mission and Vision Compartment -->
+            <div class="compartment">
+                <h2>🎯 Mission and Vision</h2>
+                <h3 style="color: #d8627d; margin-bottom: 1rem;">Our Mission</h3>
+                <p>Our mission is to create delicious, high-quality desserts that bring joy to people of all ages. We are committed to using fresh ingredients, thoughtful craftsmanship, and a touch of creativity in every product we make.</p>
+                
+                <h3 style="color: #6fa8dc; margin-bottom: 1rem; margin-top: 2rem;">Our Vision</h3>
+                <p>Our vision is to be a go-to destination for desserts and pastries, where families and individuals of all ages can enjoy timeless favorites and innovative creations. We aim to spread happiness through every bite, building a brand that is trusted, loved, and celebrated across generations.</p>
+            </div>
+
+            <!-- Our Goals Compartment -->
+            <div class="compartment">
+                <h2>🌟 Our Goals</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                    <div style="background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(135, 206, 235, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                        <h3 style="color: #d8627d; margin-bottom: 1rem;">🌍 Environmental Stewardship</h3>
+                        <p>Implement comprehensive sustainable practices including 100% compostable packaging, partnerships with local organic farms, energy-efficient equipment, and a zero-waste initiative that transforms kitchen scraps into community garden compost.</p>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(135, 206, 235, 0.1), rgba(255, 182, 193, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                        <h3 style="color: #6fa8dc; margin-bottom: 1rem;">🤝 Community Partnership</h3>
+                        <p>Strengthen our bonds with local farmers, artisan suppliers, and community organizations through regular collaboration, sponsorship of local events, and creation of educational programs that celebrate the art of traditional baking.</p>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(135, 206, 235, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                        <h3 style="color: #d8627d; margin-bottom: 1rem;">🎨 Innovation & Tradition</h3>
+                        <p>Continuously develop new flavors and techniques while honoring time-tested methods, introducing seasonal specialties that reflect local ingredients, and pushing creative boundaries in cake design and pastry artistry.</p>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(135, 206, 235, 0.1), rgba(255, 182, 193, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                        <h3 style="color: #6fa8dc; margin-bottom: 1rem;">✨ Excellence in Everything</h3>
+                        <p>Maintain the highest standards in ingredient selection, preparation techniques, presentation, and customer service, ensuring that every interaction exceeds expectations and every product represents our commitment to perfection.</p>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(135, 206, 235, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                        <h3 style="color: #d8627d; margin-bottom: 1rem;">❤️ Spreading Joy</h3>
+                        <p>Create moments of genuine happiness through our desserts, exceptional service, and warm hospitality, making every customer's visit a bright spot in their day and every celebration more memorable.</p>
+                    </div>
+                    
+                    <div style="background: linear-gradient(135deg, rgba(135, 206, 235, 0.1), rgba(255, 182, 193, 0.1)); padding: 1.5rem; border-radius: 15px;">
+                        <h3 style="color: #6fa8dc; margin-bottom: 1rem;">📚 Knowledge Sharing</h3>
+                        <p>Offer hands-on baking classes, seasonal workshops, and apprenticeship programs that share our expertise with aspiring bakers and passionate home cooks, fostering a love of traditional baking arts in our community.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const compartments = document.querySelectorAll('.compartment');
+            
+            // Add staggered animation delays
+            compartments.forEach((compartment, index) => {
+                compartment.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+        });
+
+        // Add navigation functionality
+        document.querySelectorAll('.nav-links li').forEach(navItem => {
+            navItem.addEventListener('click', function() {
+                // Remove active from all nav items
+                document.querySelectorAll('.nav-links li').forEach(item => {
+                    item.classList.remove('active');
+                });
+                // Add active to clicked item
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

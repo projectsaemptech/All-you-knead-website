@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All You Knead Bakery - Products</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fef7f7 0%, #f0f8ff 100%);
+            color: #5a5a5a;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links li:hover {
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-links li.active {
+            background: linear-gradient(45deg, #ffb6c1, #87ceeb);
+            color: white;
+        }
+
+        /* Main Content */
+        .content {
+            margin-top: 100px;
+            padding: 2rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(135, 206, 235, 0.3));
+            border-radius: 30px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 182, 193, 0.2), transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(135, 206, 235, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #d8627d, #6fa8dc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Compartment Design */
+        .compartment {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin: 2.5rem 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .compartment::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .compartment:hover::before {
+            left: 100%;
+        }
+
+        .compartment:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+        }
+
+        .compartment h2 {
+            color: #d8627d;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .compartment h3 {
+            color: #6fa8dc;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .compartment p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Grid Layout for Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(135, 206, 235, 0.1));
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 182, 193, 0.05), rgba(135, 206, 235, 0.05));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            border: 2px solid rgba(216, 98, 125, 0.4);
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-card:hover .product-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .product-card h3 {
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-card p {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .compartment {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+
+            .compartment h2 {
+                font-size: 1.7rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .compartment {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <img src="logo.png" alt="Company Logo" width="50"height="50"class="circle"></li>
+            <div class="logo">All You Knead</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About us.html">About Us</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Contacts.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Our Delicious Products</h1>
+                    <p>Explore our carefully curated selection of handcrafted desserts, each made with premium ingredients, traditional techniques, and boundless creativity to bring sweetness to every occasion.</p>
+                </div>
+            </div>
+
+            <!-- Cakes Compartment -->
+            <div class="compartment">
+                <h2>🎂 Cakes</h2>
+                <p>Our signature cakes are masterpieces of flavor and artistry, designed to be the centerpiece of your most treasured celebrations. From intimate gatherings to grand festivities, each cake tells a story through layers of moist sponge, premium fillings, and exquisite decorations.</p>
+                
+                <div class="products-grid" style="margin-top: 2rem;">
+                    <div class="product-card">
+                        <div class="product-icon">🎂</div>
+                        <h3>Celebration Cakes</h3>
+                        <p>Custom birthday and anniversary cakes featuring classic flavors like Madagascar vanilla bean, rich Belgian chocolate, and fresh strawberry shortcake. Each cake is personalized with your choice of decorations, colors, and special messages to make your celebration truly unique.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱800</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">💒</div>
+                        <h3>Wedding Cakes</h3>
+                        <p>Elegant multi-tier wedding cakes designed to reflect your love story. Choose from our signature flavor combinations or create custom pairings. Each tier can feature different flavors, and we specialize in intricate sugar flower work and sophisticated piping techniques.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱5999</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🍰</div>
+                        <h3>Artisan Cheesecakes</h3>
+                        <p>New York-style cheesecakes with a perfectly smooth texture and rich, creamy flavor. Available in classic vanilla, decadent chocolate, and seasonal variations topped with house-made fruit compotes, salted caramel, or Belgian chocolate ganache.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱999</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🍂</div>
+                        <h3>Seasonal Specialties</h3>
+                        <p>Limited-edition cakes featuring the finest seasonal ingredients. Spring brings fresh berry tarts, summer offers tropical fruit combinations, autumn features spiced pumpkin and apple cakes, while winter showcases rich peppermint and eggnog flavors.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱1200</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mochi Compartment -->
+            <div class="compartment">
+                <h2>🍡 Mochi</h2>
+                <p>Our traditional Japanese-inspired mochi represents the perfect harmony of texture and flavor. Each piece is handcrafted using authentic techniques, creating the signature soft, chewy exterior that gives way to delightful fillings ranging from classic to contemporary fusion flavors.</p>
+                
+                <div class="products-grid" style="margin-top: 2rem;">
+                    <div class="product-card">
+                        <div class="product-icon">🍵</div>
+                        <h3>Classic Japanese Flavors</h3>
+                        <p>Traditional mochi featuring authentic fillings like sweet red bean paste, premium matcha green tea from Uji, and rich black sesame. Made with techniques passed down through generations and ingredients imported directly from Japan for authentic taste.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">₱90 each</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🍓</div>
+                        <h3>Fresh Fruit Mochi</h3>
+                        <p>Seasonal fruit mochi featuring the finest produce at peak ripeness. Our signature strawberry mochi uses hand-selected berries, while tropical varieties include fresh mango, passionfruit, and coconut. Each piece captures the essence of the season's best offerings.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">₱69 each</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🍨</div>
+                        <h3>Premium Ice Cream Mochi</h3>
+                        <p>Artisan ice cream wrapped in our signature soft mochi exterior. Features include Madagascar vanilla bean, Belgian chocolate, ceremonial-grade matcha, and rotating seasonal selections like brown butter pecan and lavender honey, all made with premium dairy.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">₱120 each</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🌸</div>
+                        <h3>Fusion Innovations</h3>
+                        <p>Creative East-meets-West combinations that honor tradition while embracing innovation. Popular flavors include Earl Grey tea, French lavender, salted caramel, cookies & cream, and seasonal specialties that blend familiar Western flavors with traditional Japanese techniques.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">₱150 each</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crepes Compartment -->
+            <div class="compartment">
+                <h2>🥞 Crepes</h2>
+                <p>Our French crepes embody the elegance and precision of classical patisserie. Made with a delicate batter and cooked to golden perfection, each crepe is paper-thin yet sturdy enough to hold our generous fillings, creating the perfect balance of texture and flavor in every bite.</p>
+                
+                <div class="products-grid" style="margin-top: 2rem;">
+                    <div class="product-card">
+                        <div class="product-icon">🍯</div>
+                        <h3>Sweet Indulgences</h3>
+                        <p>Decadent sweet crepes featuring premium Nutella with fresh strawberries, classic banana foster with vanilla bean pastry cream, lemon curd with seasonal berries, and house-made caramel apple with cinnamon whipped cream. Each crepe is made to order for ultimate freshness.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">₱169 - ₱199 each</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🧀</div>
+                        <h3>Savory Delights</h3>
+                        <p>Sophisticated savory crepes perfect for brunch, lunch, or light dinner. Featured combinations include prosciutto with gruyere and arugula, spinach with goat cheese and caramelized onions, smoked salmon with cream cheese and capers, and seasonal vegetable medleys with artisan cheeses.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱300</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🎂</div>
+                        <h3>Mille Crepe Cakes</h3>
+                        <p>Spectacular layered crepe cakes featuring dozens of paper-thin crepes alternated with silky pastry cream, fresh berries, and delicate honey drizzle. These architectural marvels require hours of precise layering and are true centerpieces for special occasions.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱1,575</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">✨</div>
+                        <h3>Weekend Signatures</h3>
+                        <p>Exclusive weekend-only crepes featuring luxury ingredients like imported chocolate, exotic tropical fruits, truffle-infused fillings, and artisan cheeses. These limited offerings showcase seasonal ingredients and creative flavor combinations available Friday through Sunday only.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">₱345 each</p>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Pastries Compartment -->
+            <div class="compartment">
+                <h2>🥐 Pastries</h2>
+                <p>Our European-style pastries showcase centuries-old techniques combined with the finest ingredients. Each pastry represents hours of careful preparation, from the laminated dough of our croissants to the precise piping of our choux pastries, ensuring every bite delivers exceptional quality and authentic flavors.</p>
+                
+                <div class="products-grid" style="margin-top: 2rem;">
+                    <div class="product-card">
+                        <div class="product-icon">🥐</div>
+                        <h3>French Croissants</h3>
+                        <p>Buttery, flaky croissants made with premium European butter and a lamination process that creates hundreds of delicate layers. Available in classic plain, almond-filled, Belgian chocolate, and seasonal varieties like apple cinnamon and summer berry. Each croissant requires three days from start to finish.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱160</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🧁</div>
+                        <h3>Danish Pastries</h3>
+                        <p>Traditional Danish pastries featuring a tender, flaky exterior filled with house-made pastry cream, seasonal fruit preserves, or rich almond paste. Popular varieties include cheese Danish with Madagascar vanilla, fruit Danish with locally-sourced berries, and our signature cinnamon swirl.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱130</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">🍮</div>
+                        <h3>Choux Pastries</h3>
+                        <p>Classic French choux pastry creations including elegant éclairs filled with vanilla bean pastry cream and topped with fondant glaze, delicate cream puffs dusted with powdered sugar, and towering profiteroles perfect for special occasions. Each features our signature light, airy texture.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱89</p>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-icon">☕</div>
+                        <h3>Breakfast Specialties</h3>
+                        <p>Artisan breakfast pastries including tender scones with clotted cream and jam, seasonal muffins bursting with fresh fruits or rich chocolate chips, coffee cakes with crumb toppings, and our famous cinnamon rolls with cream cheese glaze, all served warm from our ovens each morning.</p>
+                        <p style="color: #d8627d; font-weight: bold; margin-top: 1rem;">Starting at ₱149</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth animations on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const compartments = document.querySelectorAll('.compartment');
+            const productCards = document.querySelectorAll('.product-card');
+            
+            // Add staggered animation delays
+            compartments.forEach((compartment, index) => {
+                compartment.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            productCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Smooth scroll behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+        });
+
+        // Add interactive hover effects
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05) translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1) translateY(0)';
+            });
+        });
+
+        // Add navigation functionality
+        document.querySelectorAll('.nav-links li').forEach(navItem => {
+            navItem.addEventListener('click', function() {
+                // Remove active from all nav items
+                document.querySelectorAll('.nav-links li').forEach(item => {
+                    item.classList.remove('active');
+                });
+                // Add active to clicked item
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
+```
